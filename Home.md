@@ -1,4 +1,4 @@
-# Welcome to the Cruxy--ModVerse Wiki!
+# Welcome to the Cruxy (by ModVerse) Wiki!
 
 Welcome to the central documentation hub for **Cruxy**, the AI-powered community manager. This wiki serves as the comprehensive instruction manual for setting up, using, and understanding the bot's powerful features.
 
