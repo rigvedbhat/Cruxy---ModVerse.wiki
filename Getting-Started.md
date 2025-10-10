@@ -50,6 +50,6 @@ This guide provides a detailed walkthrough for setting up Cruxy on your own mach
 You're all set! Run the main bot file from your terminal:
 ```sh
 python bot.py
-
+```
 You should see a confirmation message in your terminal that the bot has logged in and synced its commands.
 
