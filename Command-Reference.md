@@ -1,4 +1,4 @@
-# Command Reference
+# Cruxy Bot Command Reference
 
 This page provides a detailed list of all commands available in the Cruxy bot.
 
@@ -7,73 +7,135 @@ This page provides a detailed list of all commands available in the Cruxy bot.
 ## AI Commands (`cogs/ai_commands.py`)
 
 ### `/buildserver`
-The flagship feature of Cruxy. This command generates an entire server layout based on a natural language theme.
 
-* **Usage:** `/buildserver theme:<your_theme>`
+Generate an entire server layout based on a natural language theme.
+
+* **Usage:**
+  `/buildserver theme:<your_theme>`
 * **Parameters:**
-    * `theme` (Required): A descriptive theme for the server you want to create.
+
+  * `theme` (Required): A descriptive theme for the server.
 * **Workflow:**
-    1.  The AI generates a plan including roles, categories, and channels with appropriate permissions.
-    2.  The bot displays a preview of the plan with "Confirm" and "Cancel" buttons.
-    3.  If confirmed, the bot executes the plan and builds the server structure.
-* **Example:** `/buildserver theme:A collaborative hub for indie game developers`
+
+  1. AI generates a plan including roles, categories, and channels.
+  2. Bot displays a preview with "Confirm" and "Cancel" buttons.
+  3. If confirmed, the bot builds the server.
+* **Example:**
+  `/buildserver theme:A collaborative hub for indie game developers`
 
 ### `@Cruxy` Chat
-Engage in a direct, context-aware conversation with the bot's AI.
 
-* **Usage:** `@Cruxy <your_message_or_question>`
-* **How it works:** Simply mention the bot at the start of your message. The bot maintains a short-term memory of the conversation in that channel.
+Direct context-aware conversation with Cruxy's AI.
+
+* **Usage:**
+  `@Cruxy <your_message_or_question>`
+* **Notes:** Maintains a short-term memory of the conversation in the channel.
 
 ---
 
 ## Moderation (`cogs/moderation.py`)
 
 ### Automatic Profanity Filter
-This feature runs automatically. It listens to all messages and will delete any containing profanity, issuing a warning to the user. After 3 warnings, the user is automatically kicked.
+
+Listens to messages and deletes those containing profanity. Warnings are issued, and after reaching the warning limit, the user can be muted, kicked, or banned (based on settings).
+
+### `/set_moderation`
+
+Set the moderation configuration for the server.
+
+* **Usage:**
+  `/set_moderation warning_limit:<number> punishment:<mute/kick/ban> mute_duration:<minutes_optional>`
+* **Permissions:** Administrator
+* **Notes:** The bot supports selecting the type of punishment and setting mute duration.
 
 ### `!warnings [user]`
-*Note: This is a prefix command.*
-Checks the current warning count for a user.
 
-* **Usage:** `!warnings @User`
-* **Permissions:** Requires "Kick Members" permission.
+Check a user's current warnings.
+
+* **Usage:**
+  `!warnings @User`
+* **Permissions:** Kick Members
 
 ### `!resetwarnings [user]`
-*Note: This is a prefix command.*
-Resets a user's warning count to zero.
 
-* **Usage:** `!resetwarnings @User`
-* **Permissions:** Requires "Kick Members" permission.
+Reset a user's warnings to zero.
+
+* **Usage:**
+  `!resetwarnings @User`
+* **Permissions:** Kick Members
 
 ---
 
 ## General Commands (`cogs/general.py`)
 
 ### `/level`
+
 Check your current server activity level and XP.
 
-* **Usage:** `/level`
+* **Usage:**
+  `/level`
 
 ### `/afk [message]`
-Set an AFK message. The bot will post this message if someone mentions you. Your AFK status is removed the next time you send a message.
 
-* **Usage:** `/afk message:Taking a break, will be back later.`
+Set an AFK message. Bot notifies others if someone mentions you.
+
+* **Usage:**
+  `/afk message:Taking a break, will be back later.`
 * **Parameters:**
-    * `message` (Optional): The custom message to display. Defaults to "I'm currently away."
+
+  * `message` (Optional) – Custom AFK message. Defaults to "I'm currently away."
 
 ---
 
 ## Event Commands (`cogs/events.py`)
 
 ### `/event`
-Schedules a new event and posts an announcement. It will also send a reminder ping shortly before the event starts.
 
-* **Usage:** `/event name:<event_name> date:<YYYY-MM-DD> time:<HH:MM> description:<details>`
+Schedule an event and post an announcement. Sends a reminder ping shortly before.
+
+* **Usage:**
+  `/event name:<event_name> date:<YYYY-MM-DD> time:<HH:MM> description:<details>`
 * **Parameters:**
-    * `name` (Required): The name of the event.
-    * `date` (Required): The date in YYYY-MM-DD format.
-    * `time` (Required): The time in 24-hour HH:MM format (assumed to be UTC).
-    * `description` (Required): A short description of the event.
-    * `reminder_minutes` (Optional): How many minutes before the event to send a reminder. Defaults to 15.
-    * `ping_role` (Optional): A role to ping in the announcement and reminder.
 
+  * `name` (Required)
+  * `date` (Required, YYYY-MM-DD)
+  * `time` (Required, HH:MM 24-hour)
+  * `description` (Required)
+  * `reminder_minutes` (Optional, defaults 15)
+  * `ping_role` (Optional)
+
+---
+
+## Reaction Role Commands (`cogs/admin.py`)
+
+### `/reactionrole`
+
+Setup a reaction role message.
+
+* **Usage:**
+  `/reactionrole message:<text> emoji_role_pairs:<emoji1>:<role1>,<emoji2>:<role2>`
+* **Permissions:** Administrator
+* **Notes:** Users can react to the message to get assigned roles.
+
+---
+
+## Server Management Commands (`cogs/server_edit.py`)
+
+### `/serveredit`
+
+Edit server categories, channels, and roles dynamically.
+
+* **Usage:**
+  `/serveredit action:<create/edit/delete> target:<role/category/channel> name:<new_name>`
+* **Permissions:** Administrator
+
+### `/serverinfo`
+
+Get detailed information about the server including member count, roles, channels, and active events.
+
+* **Usage:**
+  `/serverinfo`
+
+---
+
+All commands require the bot to have proper permissions in the server. Slash commands can be used by mentioning the bot and filling parameters in Discord's GUI. Prefix commands use `!` and are mainly for moderation operations.
