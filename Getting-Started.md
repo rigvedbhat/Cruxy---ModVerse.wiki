@@ -1,55 +1,125 @@
-# Getting Started with Cruxy
+# Cruxy Wiki - Getting Started
 
-This guide provides a detailed walkthrough for setting up Cruxy on your own machine for development or self-hosting.
+## For Developers (Running Locally)
 
-### Step 1: Prerequisites
-- **Python 3.10 or higher**.
-- **Git** installed on your system.
+### 1. Clone the Repository
 
-### Step 2: Create the Discord Application
-1.  Navigate to the [Discord Developer Portal](https://discord.com/developers/applications).
-2.  Click **"New Application"** in the top right. Give it a name (e.g., "Cruxy Dev").
-3.  Go to the **"Bot"** tab on the left-hand menu.
-4.  Click **"Add Bot"** and confirm.
-5.  Click **"Reset Token"** to reveal your bot's token. Copy this `DISCORD_TOKEN` and save it somewhere secure. **Do not share this token.**
-6.  Scroll down to the **"Privileged Gateway Intents"** section. Enable both:
-    * ✅ **SERVER MEMBERS INTENT**
-    * ✅ **MESSAGE CONTENT INTENT**
+```bash
+git clone https://github.com/rigvedbhat/Cruxy---ModVerse.git
+cd Cruxy---ModVerse
+```
 
-### Step 3: Get Your Gemini API Key
-1.  Navigate to [Google AI Studio](https://aistudio.google.com/app/apikey).
-2.  Click **"Create API key in new project"**.
-3.  Copy your `GEMINI_API_KEY` and save it.
+### 2. Set Up Python Environment
 
-### Step 4: Local Setup & Installation
-1.  Clone the repository to your local machine:
-    ```sh
-    git clone [https://github.com/your-username/Cruxy--ModVerse.git](https://github.com/your-username/Cruxy--ModVerse.git)
-    cd Cruxy--ModVerse
-    ```
-2.  Install the required Python libraries:
-    ```sh
-    pip install discord.py google-generativeai aiosqlite python-dotenv better-profanity
+* Install Python 3.10 or higher.
+* Create a virtual environment (recommended):
 
-    ```
-3.  Create a file named `.env` in the root of the project. This file stores your secret keys. Add the following lines, pasting in the keys you saved earlier:
-    ```env
-    DISCORD_TOKEN=PASTE_YOUR_DISCORD_TOKEN_HERE
-    GEMINI_API_KEY=PASTE_YOUR_GEMINI_API_KEY_HERE
-    ```
+```bash
+python -m venv .venv
+```
 
-### Step 5: Invite the Bot to Your Server
-1.  In the Discord Developer Portal, go to **"OAuth2" -> "URL Generator"**.
-2.  Select the following scopes:
-    * `bot`
-    * `applications.commands`
-3.  Under "Bot Permissions", select **"Administrator"**. This is the easiest way to ensure the bot has all the permissions it needs to function.
-4.  Copy the generated URL at the bottom of the page, paste it into your browser, and select the server you want to add the bot to.
+* Activate the environment:
 
-### Step 6: Run the Bot
-You're all set! Run the main bot file from your terminal:
-```sh
+  * Windows: `.venv\Scripts\activate`
+  * Linux/macOS: `source .venv/bin/activate`
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+If you don’t have a `requirements.txt`, run:
+
+```bash
+pip install discord.py google-generativeai aiosqlite python-dotenv better-profanity
+```
+
+### 4. Create Environment Variables
+
+Create a `.env` file in the project root with:
+
+```env
+DISCORD_TOKEN=your_discord_bot_token
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+### 5. Run the Bot
+
+```bash
 python bot.py
 ```
-You should see a confirmation message in your terminal that the bot has logged in and synced its commands.
 
+You should see messages indicating the bot is connected and cogs are loaded.
+
+---
+
+## For General Users (Inviting & Using the Bot)
+
+### 1. Invite Cruxy to Your Server
+
+1. Go to the [[bot invite link](https://discord.com/oauth2/authorize?client_id=1361039241760604261&permissions=8&scope=bot)](https://discord.com/oauth2/authorize?client_id=1361039241760604261&permissions=8&scope=bot).
+2. Select your server.
+3. Give the bot Administrator permissions (recommended).
+
+### 2. Enable Required Intents
+
+* Go to **Server Settings > Roles > Cruxy**.
+* Make sure **Administrator** or **Manage Roles**, **Manage Channels**, **Read Message History**, and **Send Messages** are enabled.
+
+### 3. Using Cruxy Commands
+
+* Cruxy uses **slash commands** and **prefix commands** (`!`) for certain admin actions.
+
+#### Examples:
+
+* **Build a Server:**
+
+```
+/buildserver theme: A futuristic tech startup server
+```
+
+* **Chat with AI:**
+
+```
+@Cruxy How can I engage my community better?
+```
+
+* **Schedule Event:**
+
+```
+/event name: Team Meeting date: 2025-10-15 time: 18:00 description: Weekly progress check
+```
+
+* **Check Level:**
+
+```
+/level
+```
+
+* **Admin Sync Commands (Owner only):**
+
+```
+!sync
+```
+
+---
+
+### 4. Database Setup
+
+* Cruxy automatically creates SQLite databases for warnings, levels, and server data.
+* No manual setup required unless migrating or backing up.
+
+### 5. Troubleshooting
+
+* Bot not responding: Ensure intents are enabled and the bot has permissions.
+* AI commands failing: Check `.env` for correct `GEMINI_API_KEY`.
+* Permission errors: Ensure bot role is above all roles it needs to manage.
+
+---
+
+### 6. Next Steps
+
+* Explore all `/` commands using `/help`.
+* Set moderation settings with `/set_moderation`.
+* Customize AI experience and server structures with `/buildserver` themes.
