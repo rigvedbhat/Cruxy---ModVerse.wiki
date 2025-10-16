@@ -1,64 +1,149 @@
-# Contribution Guidelines
+# Contribution Guidelines for Cruxy
 
-Thank you for your interest in contributing to the Cruxy--ModVerse project! We welcome contributions from the community. By participating, you are expected to uphold our Code of Conduct.
-
-### How to Contribute
-
-#### Reporting Bugs
-If you find a bug, please ensure it hasn't already been reported by searching the [Issues](https://github.com/your-username/Cruxy--ModVerse/issues) page. If you can't find an open issue addressing the problem, please [open a new one](https://github.com/your-username/Cruxy--ModVerse/issues/new).
-
-Be sure to include:
-* A clear and descriptive title.
-* A detailed description of the bug and the steps to reproduce it.
-* The expected behavior and what actually happened.
-* Any relevant screenshots or error logs from the console.
-
-#### Suggesting Enhancements
-If you have an idea for a new feature or an improvement to an existing one, please open an issue to discuss it. This allows us to coordinate efforts and prevent duplicated work.
-
-#### Submitting a Pull Request
-To contribute code, please follow these steps:
-
-1.  **Fork the repository** by clicking the "Fork" button in the top-right corner.
-2.  **Clone your fork** to your local machine:
-    ```sh
-    git clone [https://github.com/your-github-username/Cruxy--ModVerse.git](https://github.com/your-github-username/Cruxy--ModVerse.git)
-    ```
-3.  **Create a new branch** for your changes. Please use a descriptive name:
-    ```sh
-    # For a new feature
-    git checkout -b feature/NameOfFeature
-
-    # For a bug fix
-    git checkout -b fix/DescriptionOfFix
-    ```
-4.  **Make your changes** to the code. Ensure your code adheres to the project's style guides.
-5.  **Commit your changes** using a descriptive commit message. We follow the Conventional Commits specification.
-    ```sh
-    git add .
-    git commit -m "feat: Add new `/poll` command"
-    # or
-    git commit -m "fix: Correctly handle embed character limit in buildserver"
-    ```
-6.  **Push your branch** to your fork on GitHub:
-    ```sh
-    git push origin feature/NameOfFeature
-    ```
-7.  **Open a Pull Request (PR)** from your fork to the main project's `main` branch. Provide a clear description of the changes you've made.
-
-### Styleguides
-
-#### Git Commit Messages
-We use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). This makes the project history clean and easy to read. Common prefixes include:
-* `feat:` (a new feature)
-* `fix:` (a bug fix)
-* `docs:` (documentation changes)
-* `style:` (code formatting, white-space, etc.)
-* `refactor:` (code changes that neither fix a bug nor add a feature)
-* `chore:` (updating build tasks, package manager configs, etc.)
-
-#### Python Styleguide
-Please follow the [PEP 8](https://www.python.org/dev/peps/pep-0008/) style guide for all Python code. Using a linter like `flake8` is highly recommended.
+Thank you for your interest in contributing to Cruxy! To keep this project organized, high-quality, and consistent, please follow these guidelines.
 
 ---
-We appreciate your contributions to making Cruxy better!
+
+## 1. Reporting Issues
+
+Before submitting a new issue:
+
+* Check existing issues to see if your bug, suggestion, or question has already been reported.
+* Include clear steps to reproduce bugs, screenshots if applicable, and any error messages.
+
+### Template for Bug Reports:
+
+```
+**Description:** Brief description of the bug.
+**Steps to Reproduce:**
+1. 
+2. 
+3. 
+**Expected Behavior:** What you expected to happen.
+**Actual Behavior:** What actually happened.
+**Environment:** Python version, OS, bot version, Discord API version.
+```
+
+---
+
+## 2. Feature Requests
+
+* Open an issue describing the feature.
+* Include use cases, benefits, and any optional sketches/mockups.
+* Discuss your idea with maintainers if it’s a large or complex feature.
+
+---
+
+## 3. Setting Up the Development Environment
+
+1. **Fork the repository**
+2. **Clone your fork**
+
+```
+git clone https://github.com/yourusername/Cruxy---ModVerse.git
+cd Cruxy---ModVerse
+```
+
+3. **Install dependencies**
+
+```
+pip install -r requirements.txt
+```
+
+4. **Create a `.env` file** with your Discord bot token and Gemini API key:
+
+```
+DISCORD_TOKEN=your_discord_token
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+5. **Run the bot locally**
+
+```
+python bot.py
+```
+
+---
+
+## 4. Branching Strategy
+
+* Use `main` for production-ready code.
+* Create feature branches from `main` for each new addition or bugfix.
+
+  * Example: `feature/profanity-improvements` or `bugfix/database-schema`
+* Keep your branch focused and small.
+
+---
+
+## 5. Coding Standards
+
+* Use **Python 3.10+**.
+* Follow **PEP8** style guidelines.
+* Use descriptive variable names.
+* Write clear docstrings for all functions and classes.
+* Keep cogs modular and organized.
+* Avoid committing sensitive information (tokens, API keys).
+
+---
+
+## 6. Committing Changes
+
+* Commit only related changes together.
+* Use clear, concise commit messages.
+
+  * Format: `<category>: <short description>`
+  * Example: `moderation: add configurable mute duration`
+* Include issue numbers if applicable: `fixes #12`
+
+---
+
+## 7. Pull Requests
+
+* Ensure your branch is up-to-date with `main`.
+
+```
+git fetch origin
+git rebase origin/main
+```
+
+* Push your branch to your fork.
+* Open a Pull Request (PR) against `main`.
+* Include a detailed description of your changes and their purpose.
+* Ensure all existing functionality works and add tests if possible.
+* Maintainers may request changes; respond politely and update accordingly.
+
+---
+
+## 8. Code Review
+
+* Be prepared for constructive feedback.
+* Focus on readability, maintainability, and correctness.
+* Reviewers may suggest improvements or request refactoring.
+
+---
+
+## 9. Style Guide and Linting
+
+* Use `flake8` or `pylint` to check code style.
+* Run linting before committing.
+* Keep code clean and organized.
+
+---
+
+## 10. Testing
+
+* Test your changes locally before submitting.
+* Ensure you do not break existing commands.
+* For new features, provide usage instructions and test cases.
+
+---
+
+## 11. Additional Notes
+
+* Contributions are welcome for documentation, code, and ideas.
+* Avoid force-pushing to shared branches.
+* Communicate clearly when proposing major changes.
+
+---
+
+Thank you for helping improve Cruxy! Your contributions make this bot smarter, safer, and more reliable for the community.
