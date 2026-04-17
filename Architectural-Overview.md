@@ -1,6 +1,6 @@
 # Architectural Overview
 
-This document provides a high-level look at the technical architecture of the Cruxy bot. It is intended for developers and contributors who want to understand how the bot works "under the hood."
+This document provides a high-level look at the technical architecture of the Seromod bot. It is intended for developers and contributors who want to understand how the bot works "under the hood."
 
 ## Core Technologies
 
