@@ -1,6 +1,6 @@
-# Cruxy Bot Command Reference
+#Seromod Bot Command Reference
 
-This page provides a detailed list of all commands available in the Cruxy bot.
+This page provides a detailed list of all commands available in the Seromod bot.
 
 ---
 
@@ -23,12 +23,12 @@ Generate an entire server layout based on a natural language theme.
 * **Example:**
   `/buildserver theme:A collaborative hub for indie game developers`
 
-### `@Cruxy` Chat
+### `@Seromod` Chat
 
-Direct context-aware conversation with Cruxy's AI.
+Direct context-aware conversation with Seromod's AI.
 
 * **Usage:**
-  `@Cruxy <your_message_or_question>`
+  `@Seromod <your_message_or_question>`
 * **Notes:** Maintains a short-term memory of the conversation in the channel.
 
 ---
